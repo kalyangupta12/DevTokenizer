@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevTokenizer • Advanced Text Processing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+
+    <div class="container">
+      <div class="header">
+        <h1>DevTokenizer</h1>
+        <p>Try it out!</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">T</div>
+          <h2 class="card-title">Train Model</h2>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Training Corpus</label>
+          <textarea
+            id="trainingText"
+            rows="5"
+            placeholder="Enter your training text here..."
+          >
+            In the world of code, chai is the unofficial API for creativity. 
+            Hitesh Choudhary brews logic like a master craftsman, while Piyush Garg deploys ideas with the precision of a DevOps pipeline 
+            and the imagination of a GenAI architect. 
+            Every line of code is a story, every commit a milestone, and every token a piece of the bigger picture. 
+            A tokenizer doesn’t just break text—it maps the chaos of human language into the order of machine understanding. 
+            From chai-fueled brainstorming to AI-powered automation, the future is already compiling.                
+            </textarea>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="trainTokenizer()">
+            Train Model
+          </button>
+          <button class="btn btn-secondary" onclick="loadExample()">
+            Load Example
+          </button>
+        </div>
+
+        <div class="loading" id="trainingLoader">
+          <div class="spinner"></div>
+          <p>Training tokenizer model...</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">E</div>
+          <h2 class="card-title">Encode Text</h2>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Input Text</label>
+          <input
+            type="text"
+            id="inputText"
+            placeholder="Enter text to tokenize..."
+            value="Hello world! This is amazing technology."
+          />
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="encodeText()">Encode</button>
+        </div>
+
+        <div class="output">
+          <div class="output-header">
+            <span class="output-label">Generated Tokens</span>
+            <button class="btn btn-copy" onclick="copyTokens()">Copy</button>
+          </div>
+          <div class="tokens-container" id="tokens"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">D</div>
+          <h2 class="card-title">Decode Tokens</h2>
+        </div>
+
+        <div class="input-group">
+          <label class="input-label">Token Sequence</label>
+          <input
+            type="text"
+            id="decodeInput"
+            placeholder="Paste token IDs (comma-separated)..."
+          />
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="decodeFromInput()">
+            Decode Input
+          </button>
+          <button class="btn btn-secondary" onclick="decodeTokens()">
+            Decode Above
+          </button>
+        </div>
+
+        <div class="output">
+          <div class="output-header">
+            <span class="output-label">Decoded Text</span>
+          </div>
+          <div class="decode-output" id="decoded"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">S</div>
+          <h2 class="card-title">Special Tokens</h2>
+        </div>
+
+        <div class="special-tokens">
+          <div class="special-token">
+            <div class="special-token-id">0</div>
+            <div class="special-token-name">BOS</div>
+            <div class="special-token-desc">Beginning of Sequence</div>
+          </div>
+          <div class="special-token">
+            <div class="special-token-id">1</div>
+            <div class="special-token-name">EOS</div>
+            <div class="special-token-desc">End of Sequence</div>
+          </div>
+          <div class="special-token">
+            <div class="special-token-id">2</div>
+            <div class="special-token-name">UNK</div>
+            <div class="special-token-desc">Unknown Token</div>
+          </div>
+          <div class="special-token">
+            <div class="special-token-id">3</div>
+            <div class="special-token-name">PAD</div>
+            <div class="special-token-desc">Padding Token</div>
+          </div>
+          <div class="special-token">
+            <div class="special-token-id">4</div>
+            <div class="special-token-name">MASK</div>
+            <div class="special-token-desc">Mask Token</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
